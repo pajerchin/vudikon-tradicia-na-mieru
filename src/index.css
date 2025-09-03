@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* VUDIKON Brand Colors */
+    --background: 0 0% 100%;
+    --foreground: 205 20% 15%; /* #19212C adjusted */
+
+    --card: 0 0% 100%;
+    --card-foreground: 205 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 205 20% 15%;
+
+    /* Brand Primary - VUDIKON Orange */
+    --primary: 17 92% 53%; /* #F4731E */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 22 100% 60%;
+
+    /* Brand Secondary - Navy Blue */
+    --secondary: 205 20% 15%; /* #19212C */
+    --secondary-foreground: 0 0% 100%;
+
+    /* Brand Tertiary - Wood/Cream tones */
+    --muted: 45 33% 95%; /* Light cream */
+    --muted-foreground: 30 25% 55%;
+
+    --accent: 30 32% 65%; /* #AD8B719 wood tone */
+    --accent-foreground: 205 20% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 45 33% 90%;
+    --input: 45 33% 95%;
+    --ring: 17 92% 53%;
+
+    --radius: 0.75rem;
+
+    /* Brand Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(17 92% 53%), hsl(22 100% 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(17 92% 53%) 0%, hsl(15 88% 48%) 100%);
+    --gradient-wood: linear-gradient(180deg, hsl(45 33% 95%), hsl(30 32% 85%));
+    
+    /* Shadows */
+    --shadow-brand: 0 10px 30px -10px hsl(17 92% 53% / 0.3);
+    --shadow-elegant: 0 4px 20px -4px hsl(205 20% 15% / 0.1);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode with VUDIKON branding */
+    --background: 205 20% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 205 20% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 205 20% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 17 92% 53%; /* Keep brand orange */
+    --primary-foreground: 205 20% 8%;
+
+    --secondary: 205 15% 20%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 205 15% 15%;
+    --muted-foreground: 45 20% 70%;
+
+    --accent: 30 32% 45%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 205 15% 20%;
+    --input: 205 15% 20%;
+    --ring: 17 92% 53%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-satoshi;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-satoshi-bold;
+  }
+}
+
+@layer components {
+  .brand-gradient {
+    background: var(--gradient-primary);
+  }
+  
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .wood-gradient {
+    background: var(--gradient-wood);
+  }
+  
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .shadow-brand {
+    box-shadow: var(--shadow-brand);
+  }
+  
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+}
